@@ -13,9 +13,14 @@ import food from "@/assets/food.jpg";
 import signatureDrink from "@/assets/signature-drink.jpg";
 import interior from "@/assets/interior.jpg";
 import roast from "@/assets/roast.jpg";
-import coffeeBag from "@/assets/coffee-bag.jpg";
 import terroir from "@/assets/terroir.jpg";
-import gallery1 from "@/assets/gallery1.jpg";
+import realMomos from "@/assets/interior/19.jpg";
+import realInterior from "@/assets/interior/3.jpg";
+import realGuestsAtTable from "@/assets/interior/4.jpg";
+import realLatteSmiley from "@/assets/interior/5.jpg";
+import realIcedCoffee from "@/assets/interior/17.jpg";
+import realLatteHeartBookshelf from "@/assets/interior/20.jpg";
+import realCoffeeAndPastry from "@/assets/interior/32.jpg";
 
 export const Route = createFileRoute("/food")({
   head: () => ({
@@ -78,7 +83,7 @@ function Food() {
         intro="The menu is short on purpose — three simple categories, rotated with the season."
         pillars={[
           { label: "Pastries", title: "Laminated & baked fresh", description: "Croissants, morning buns, and slow-fermented doughs, baked through the day in small batches.", image: food },
-          { label: "Small Plates", title: "Savoury, seasonal, simple", description: "Toasts, salads, and light plates built around whatever is good this week.", image: interior },
+          { label: "Small Plates", title: "Savoury, seasonal, simple", description: "Toasts, salads, and light plates built around whatever is good this week.", image: realMomos },
           { label: "Sweets", title: "A quiet finish", description: "Cookies, bars, and small desserts, restrained enough to let the coffee close the meal.", image: roast },
         ]}
       />
@@ -100,12 +105,12 @@ function Food() {
         eyebrow="Craft"
         title="A quiet look at the counter"
         images={[
-          { src: food, alt: "Overhead pastry and coffee", span: "wide" },
-          { src: interior, alt: "Café interior" },
-          { src: signatureDrink, alt: "Overhead latte" },
-          { src: gallery1, alt: "Cheers over coffee" },
-          { src: coffeeBag, alt: "Coffee bag" },
-          { src: roast, alt: "Roasted beans", span: "wide" },
+          { src: realInterior, alt: "The café's seating area", span: "wide" },
+          { src: realLatteSmiley, alt: "Latte art with a smiley face" },
+          { src: realIcedCoffee, alt: "Iced coffee" },
+          { src: realGuestsAtTable, alt: "Guests at a table", span: "wide" },
+          { src: realLatteHeartBookshelf, alt: "Latte with heart art" },
+          { src: realCoffeeAndPastry, alt: "Coffee and a pastry" },
         ]}
       />
 

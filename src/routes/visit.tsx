@@ -6,11 +6,14 @@ import { SplitFeature } from "@/components/site/SplitFeature";
 import { CTABand } from "@/components/site/CTABand";
 
 import interior from "@/assets/interior.jpg";
-import pourOver from "@/assets/pour-over.jpg";
-import food from "@/assets/food.jpg";
 import signatureDrink from "@/assets/signature-drink.jpg";
-import roast from "@/assets/roast.jpg";
-import community from "@/assets/community.jpg";
+
+import realInterior from "@/assets/interior/3.jpg";
+import realGuestsAtTable from "@/assets/interior/4.jpg";
+import realLatteHeart from "@/assets/interior/18.jpg";
+import realIcedCoffee from "@/assets/interior/17.jpg";
+import realMomos from "@/assets/interior/19.jpg";
+import realCoffeeAndPastry from "@/assets/interior/31.jpg";
 
 export const Route = createFileRoute("/visit")({
   head: () => ({
@@ -44,12 +47,12 @@ function Visit() {
         eyebrow="The Space"
         title="A quiet, unhurried room."
         images={[
-          { src: interior, alt: "Interior", span: "wide" },
-          { src: pourOver, alt: "Pour-over" },
-          { src: signatureDrink, alt: "Latte" },
-          { src: food, alt: "Pastry and coffee", span: "wide" },
-          { src: roast, alt: "Roasted beans" },
-          { src: community, alt: "Community" },
+          { src: realInterior, alt: "The café's seating area", span: "wide" },
+          { src: realLatteHeart, alt: "Latte with heart art" },
+          { src: realIcedCoffee, alt: "Iced coffee" },
+          { src: realGuestsAtTable, alt: "Guests at a table", span: "wide" },
+          { src: realMomos, alt: "A plated dish from the menu" },
+          { src: realCoffeeAndPastry, alt: "Coffee and a pastry" },
         ]}
       />
 

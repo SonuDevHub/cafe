@@ -50,7 +50,22 @@ export function PageLoader() {
     <div
       role="status"
       aria-live="polite"
-      className={`ease-editorial fixed inset-0 z-[200] flex flex-col items-center justify-center gap-4 bg-background transition-opacity duration-500 ${
+      // Positioning/background are inlined (not left to the Tailwind stylesheet)
+      // so the overlay covers the screen the instant the server-rendered HTML
+      // paints, even before the CSS file has finished loading — otherwise the
+      // real page flashes unstyled-but-visible first and the loader "arrives late".
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 200,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "1rem",
+        backgroundColor: "oklch(0.972 0.012 85)",
+      }}
+      className={`ease-editorial transition-opacity duration-500 ${
         fading ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >

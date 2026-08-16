@@ -10,9 +10,12 @@ import { CTABand } from "@/components/site/CTABand";
 import pourOver from "@/assets/pour-over.jpg";
 import roast from "@/assets/roast.jpg";
 import interior from "@/assets/interior.jpg";
-import signatureDrink from "@/assets/signature-drink.jpg";
-import community from "@/assets/community.jpg";
 import coffeeBag from "@/assets/coffee-bag.jpg";
+
+import realLatteHeartBookshelf from "@/assets/interior/20.jpg";
+import realLatteSmiley from "@/assets/interior/5.jpg";
+import realCoffeeAndPastry from "@/assets/interior/32.jpg";
+import realIcedCoffee from "@/assets/interior/17.jpg";
 
 const METHODS = [
   { name: "V60", body: 2, clarity: 5, brew: "3:00", ritual: "Bloom, spiral, wait.", profile: "Bright, articulate, clean.", intro: "The V60 rewards attention. A conical dripper that leans into clarity — floral, tea-like, precise." },
@@ -191,11 +194,11 @@ function BrewBar() {
         eyebrow="At the Counter"
         title="Grind, bloom, pour, rest."
         images={[
-          { src: pourOver, alt: "Pour-over stream", span: "wide" },
+          { src: realIcedCoffee, alt: "Iced coffee", span: "wide" },
           { src: roast, alt: "Roasted beans" },
-          { src: signatureDrink, alt: "Finished cup" },
-          { src: interior, alt: "Brew Bar counter" },
-          { src: community, alt: "Cupping session" },
+          { src: realLatteHeartBookshelf, alt: "Latte with heart art" },
+          { src: realLatteSmiley, alt: "Latte art with a smiley face" },
+          { src: realCoffeeAndPastry, alt: "Coffee and a pastry" },
           { src: coffeeBag, alt: "Coffee bag on the counter", span: "wide" },
         ]}
       />

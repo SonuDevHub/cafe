@@ -8,8 +8,6 @@ import { WorldMap } from "@/components/site/WorldMap";
 import { PillarList } from "@/components/site/PillarList";
 import { MasonryGallery } from "@/components/site/MasonryGallery";
 import { PullQuote } from "@/components/site/PullQuote";
-import { JournalCard } from "@/components/site/JournalCard";
-import { JOURNAL_POSTS } from "@/content/journal";
 
 import heroMountains from "@/assets/hero-mountains.jpg";
 import founder from "@/assets/founder.jpg";
@@ -17,10 +15,16 @@ import terroir from "@/assets/terroir.jpg";
 import signatureDrink from "@/assets/signature-drink.jpg";
 import pourOver from "@/assets/pour-over.jpg";
 import food from "@/assets/food.jpg";
-import community from "@/assets/community.jpg";
-import interior from "@/assets/interior.jpg";
-import projectNe from "@/assets/project-ne.jpg";
 import roast from "@/assets/roast.jpg";
+
+import realInterior from "@/assets/interior/3.jpg";
+import realGuestsAtTable from "@/assets/interior/4.jpg";
+import realLatteHeart from "@/assets/interior/18.jpg";
+import realIcedCoffee from "@/assets/interior/17.jpg";
+import realMomos from "@/assets/interior/19.jpg";
+import realCoffeeAndPastry from "@/assets/interior/31.jpg";
+import realDiwali from "@/assets/interior/2.jpg";
+import realWinterGuest from "@/assets/interior/22.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,7 +51,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const latestPosts = JOURNAL_POSTS.slice(0, 3);
   return (
     <>
       <CinematicHero
@@ -174,9 +177,9 @@ function Home() {
         title="A living room for the curious"
         intro="A space to learn, to listen, and to spend a slow afternoon in good company."
         pillars={[
-          { label: "Workshops", title: "Learn at the counter", description: "Cuppings, brew classes, and origin sessions for the curious palate.", image: community },
-          { label: "Open Mic", title: "A stage for the quiet ones", description: "Acoustic sets, poetry, and unrushed evenings in warm light.", image: interior },
-          { label: "Events", title: "Seasonal gatherings", description: "Harvest suppers, producer meet-and-greets, and small cultural evenings.", image: projectNe },
+          { label: "Workshops", title: "Learn at the counter", description: "Cuppings, brew classes, and origin sessions for the curious palate.", image: realGuestsAtTable },
+          { label: "Open Mic", title: "A stage for the quiet ones", description: "Acoustic sets, poetry, and unrushed evenings in warm light.", image: realWinterGuest },
+          { label: "Events", title: "Seasonal gatherings", description: "Harvest suppers, producer meet-and-greets, and small cultural evenings.", image: realDiwali },
         ]}
       />
 
@@ -184,12 +187,12 @@ function Home() {
         eyebrow="A Slow Look"
         title="The room, the ritual, the light."
         images={[
-          { src: heroMountains, alt: "Highland landscape", span: "wide" },
-          { src: pourOver, alt: "Pour-over close-up" },
-          { src: signatureDrink, alt: "Overhead latte" },
-          { src: interior, alt: "Café interior" },
-          { src: roast, alt: "Roasted beans" },
-          { src: food, alt: "Pastry and coffee", span: "wide" },
+          { src: realInterior, alt: "The café's seating area", span: "wide" },
+          { src: realLatteHeart, alt: "Latte with heart art" },
+          { src: realMomos, alt: "A plated dish from the menu" },
+          { src: realGuestsAtTable, alt: "Guests at a table", span: "wide" },
+          { src: realIcedCoffee, alt: "Iced coffee" },
+          { src: realCoffeeAndPastry, alt: "Coffee and a pastry" },
         ]}
       />
 
@@ -228,23 +231,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mb-12 flex items-end justify-between gap-6">
-            <div>
-              <div className="eyebrow mb-3">From the Journal</div>
-              <h2 className="font-serif text-3xl leading-tight md:text-4xl lg:text-5xl">
-                Stories from the mountains and the cup.
-              </h2>
-            </div>
-          </div>
-          <div className="grid gap-10 md:grid-cols-3">
-            {latestPosts.map((p) => (
-              <JournalCard key={p.slug} post={p} />
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

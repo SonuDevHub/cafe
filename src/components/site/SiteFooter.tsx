@@ -48,7 +48,6 @@ export function SiteFooter() {
                 ["/food", "Food"],
                 ["/community", "Community"],
                 ["/project-ne", "Project NE"],
-                ["/journal", "Journal"],
               ].map(([to, label]) => (
                 <li key={to}>
                   <Link to={to} className="hover:text-primary transition-colors">

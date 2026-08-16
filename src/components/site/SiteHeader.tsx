@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const NAV = [
   { to: "/our-story", label: "Our Story" },
@@ -9,7 +10,6 @@ const NAV = [
   { to: "/food", label: "Food" },
   { to: "/community", label: "Community" },
   { to: "/project-ne", label: "Project NE" },
-  { to: "/journal", label: "Journal" },
   { to: "/visit", label: "Visit" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -22,10 +22,13 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border border-border/50 bg-background/40 px-5 shadow-float backdrop-blur-md backdrop-saturate-150 lg:h-16 lg:px-8">
         <Link
           to="/"
-          className="font-serif text-base font-semibold tracking-tight text-foreground lg:text-lg"
+          className="flex items-center gap-2.5"
           onClick={() => setOpen(false)}
         >
-          Café Roastique
+          <img src={logo} alt="Café Roastique" className="h-9 w-9 object-contain lg:h-10 lg:w-10" />
+          <span className="font-serif text-base font-semibold tracking-tight text-foreground lg:text-lg">
+            Café Roastique
+          </span>
         </Link>
         <nav className="hidden lg:block">
           <ul className="flex items-center gap-6 text-[13px] font-bold tracking-wide text-foreground/90">

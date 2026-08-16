@@ -10,10 +10,16 @@ import { CTABand } from "@/components/site/CTABand";
 
 import community from "@/assets/community.jpg";
 import interior from "@/assets/interior.jpg";
-import pourOver from "@/assets/pour-over.jpg";
 import projectNe from "@/assets/project-ne.jpg";
-import signatureDrink from "@/assets/signature-drink.jpg";
-import food from "@/assets/food.jpg";
+
+import realDiwali from "@/assets/interior/2.jpg";
+import realBikerMeetup from "@/assets/interior/10.jpg";
+import realGameNight from "@/assets/interior/16.jpg";
+import realHalloweenPizza from "@/assets/interior/7.jpg";
+import realWinterGuest from "@/assets/interior/28.jpg";
+import realPhotoCorner from "@/assets/interior/30.jpg";
+import realHalloweenCrowd from "@/assets/interior/9.jpg";
+import realTeamMeeting from "@/assets/interior/15.jpg";
 
 type Category = "All" | "Tasting" | "Brewing" | "Origin" | "Open Mic" | "Seasonal";
 
@@ -69,8 +75,8 @@ function Community() {
         eyebrow="Three Pillars"
         title="Workshops. Open Mic. Events."
         pillars={[
-          { label: "Workshops", title: "Learning at the counter", description: "Hands-on classes for tasting, brewing, and understanding origin.", image: pourOver },
-          { label: "Open Mic", title: "A stage for the quiet ones", description: "Poetry, acoustic sets, and warm rooms for small audiences.", image: interior },
+          { label: "Workshops", title: "Learning at the counter", description: "Hands-on classes for tasting, brewing, and understanding origin.", image: realHalloweenCrowd },
+          { label: "Open Mic", title: "A stage for the quiet ones", description: "Poetry, acoustic sets, and warm rooms for small audiences.", image: realTeamMeeting },
           { label: "Events", title: "Seasonal gatherings", description: "Harvest suppers, producer meet-and-greets, cultural evenings.", image: projectNe },
         ]}
       />
@@ -163,15 +169,15 @@ function Community() {
       />
 
       <MasonryGallery
-        eyebrow="A Slow Look"
-        title="Small rooms. Warm light."
+        eyebrow="Real Moments"
+        title="Diwali. Halloween. A hundred small Fridays."
         images={[
-          { src: community, alt: "Hands and mugs", span: "wide" },
-          { src: interior, alt: "Café interior" },
-          { src: signatureDrink, alt: "A drink" },
-          { src: food, alt: "Pastry", span: "wide" },
-          { src: pourOver, alt: "Pour-over" },
-          { src: projectNe, alt: "Cherries" },
+          { src: realDiwali, alt: "The team celebrating Diwali at the counter", span: "wide" },
+          { src: realBikerMeetup, alt: "A biker community meetup outside the café" },
+          { src: realGameNight, alt: "Guests deep in a board game night" },
+          { src: realHalloweenPizza, alt: "A Halloween-themed pizza night", span: "wide" },
+          { src: realWinterGuest, alt: "A guest settling in during the winter season" },
+          { src: realPhotoCorner, alt: "A seasonal photo corner at the café" },
         ]}
       />
 

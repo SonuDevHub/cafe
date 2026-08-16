@@ -14,8 +14,16 @@ import heroMountains from "@/assets/hero-mountains.jpg";
 import pourOver from "@/assets/pour-over.jpg";
 import interior from "@/assets/interior.jpg";
 import coffeeBag from "@/assets/coffee-bag.jpg";
-import community from "@/assets/community.jpg";
-import signatureDrink from "@/assets/signature-drink.jpg";
+import realInterior from "@/assets/interior/3.jpg";
+import realGuestsAtTable from "@/assets/interior/4.jpg";
+import realCounterRoom from "@/assets/interior/27.jpg";
+import realHalloweenCrowd from "@/assets/interior/9.jpg";
+import realTeamMeeting from "@/assets/interior/15.jpg";
+import realGameNight from "@/assets/interior/16.jpg";
+import realWinterCandid from "@/assets/interior/22.jpg";
+import realWinterGuest from "@/assets/interior/28.jpg";
+import realExteriorQuiet from "@/assets/interior/21.jpg";
+import realExteriorSign from "@/assets/interior/26.jpg";
 
 export const Route = createFileRoute("/our-story")({
   head: () => ({
@@ -128,8 +136,8 @@ function OurStory() {
             </p>
           </>
         }
-        image={interior}
-        imageAlt="Café Roastique interior at dawn"
+        image={realCounterRoom}
+        imageAlt="The Café Roastique storefront, lit up in the evening"
       />
 
       <EditorialStatement
@@ -244,15 +252,15 @@ function OurStory() {
         eyebrow="A Visual Diary"
         title="Mountains. Room. Cup."
         images={[
-          { src: heroMountains, alt: "Highland mist" },
-          { src: founder, alt: "A quiet portrait" },
-          { src: terroir, alt: "Coffee terroir" },
-          { src: projectNe, alt: "Cherries in hand" },
-          { src: pourOver, alt: "A pour" },
-          { src: interior, alt: "Café interior" },
-          { src: coffeeBag, alt: "A coffee bag" },
-          { src: community, alt: "A shared table" },
-          { src: signatureDrink, alt: "A latte, poured slowly" },
+          { src: realInterior, alt: "Café interior seating" },
+          { src: realExteriorSign, alt: "The storefront at night" },
+          { src: realGuestsAtTable, alt: "Guests at a table" },
+          { src: realHalloweenCrowd, alt: "A full room at the counter" },
+          { src: realExteriorQuiet, alt: "The storefront and outdoor seating" },
+          { src: realTeamMeeting, alt: "A team gathering inside" },
+          { src: realGameNight, alt: "An evening at the tables" },
+          { src: realWinterCandid, alt: "A guest settled in for the evening" },
+          { src: realWinterGuest, alt: "A quiet moment at the counter" },
         ]}
       />
 
