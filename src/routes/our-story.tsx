@@ -9,7 +9,6 @@ import { CTABand } from "@/components/site/CTABand";
 import founder from "@/assets/founder.jpg";
 import terroir from "@/assets/terroir.jpg";
 import projectNe from "@/assets/project-ne.jpg";
-import roast from "@/assets/roast.jpg";
 import heroMountains from "@/assets/hero-mountains.jpg";
 import pourOver from "@/assets/pour-over.jpg";
 import interior from "@/assets/interior.jpg";
@@ -24,14 +23,15 @@ import realWinterCandid from "@/assets/interior/22.jpg";
 import realWinterGuest from "@/assets/interior/28.jpg";
 import realExteriorQuiet from "@/assets/interior/21.jpg";
 import realExteriorSign from "@/assets/interior/26.jpg";
+import community from "@/assets/community.jpg";
 
 export const Route = createFileRoute("/our-story")({
   head: () => ({
     meta: [
       { title: "Our Story — Café Roastique" },
-      { name: "description", content: "From the mountains of Northeast India to your cup — the story behind Café Roastique." },
+      { name: "description", content: "From road to cup — how travelling, tasting and the highlands of Northeast India shaped Café Roastique." },
       { property: "og:title", content: "Our Story — Café Roastique" },
-      { property: "og:description", content: "The founding story, philosophy, and people behind Café Roastique." },
+      { property: "og:description", content: "How coffee traditions from around the world and Northeast Indian coffee came together at Café Roastique." },
       { property: "og:url", content: "/our-story" },
       { property: "og:image", content: founder },
       { property: "og:type", content: "article" },
@@ -47,20 +47,20 @@ function OurStory() {
       <PageHeader
         eyebrow="Our Story"
         title="From Road to Cup"
-        subtitle="A quiet, unhurried conversation kept with the coffee terrains of Northeast India."
+        subtitle="Our story began with travelling, tasting and paying attention."
         image={founder}
         imageAlt="A figure walking a misty plantation path at dawn"
       />
 
       <EditorialStatement
-        eyebrow="The Founder"
-        statement={<>Café Roastique began as a personal detour — a long drive into the highlands, a slower drive back.</>}
+        eyebrow="Where it began"
+        statement={<>We wanted to create a place where people could experience coffee recipes and traditions from around the world, all under one roof.</>}
         supporting={
           <p>
-            What began as curiosity became a practice: sourcing quietly, roasting
-            honestly, and building a room in which good coffee could speak for
-            itself. The founder's name and portrait will appear here once they
-            are ready to be shared.
+            As we moved through different places, we kept discovering that
+            every city and country had its own way of making and enjoying
+            coffee. Yet much of the coffee conversation seemed to focus on beans
+            alone.
           </p>
         }
       />
@@ -71,39 +71,34 @@ function OurStory() {
         body={
           <>
             <p>
-              The first trip was almost accidental — a recommendation from a
-              grower, a long drive, a longer wait for the mist to lift.
+              The idea of Café Roastique took shape during a journey through
+              the Himalayas. We kept returning to one thought: what if there
+              were a place that felt comfortable and familiar, somewhere you
+              could come without needing a reason?
             </p>
             <p>
-              What we found were coffees that carried a quiet, unforced
-              elegance — and a community of producers who had been doing
-              exceptional work for generations, without ceremony.
-            </p>
-            <p>
-              Café Roastique began as a way to hold that work carefully —
-              first with a small counter, then with a roastery, then with a
-              longer, slower commitment to the region.
+              Not another café defined only by its interiors, but a place that
+              felt a little like home.
             </p>
           </>
         }
         image={terroir}
-        imageAlt="Layered Northeast Indian highlands"
+        imageAlt="Layered Himalayan highlands"
       />
 
       <SplitFeature
-        eyebrow="Discovering specialty coffee"
+        eyebrow="Beyond the usual menu"
         title="A cup that changed the question"
         body={
           <>
             <p>
-              Somewhere along the way, a single cup rearranged the priorities:
-              a washed lot, brewed simply, tasting of stone fruit and cocoa,
-              with a clarity that felt closer to a landscape than a drink.
+              We began to look beyond the usual coffee menu. Different cultures
+              have developed their own recipes, rituals and ways of bringing
+              coffee into everyday life.
             </p>
             <p>
-              From there, the question stopped being <em>what coffee to sell</em>
-              and became <em>which coffees deserve a longer conversation, and
-              how do we keep it honest.</em>
+              We wanted to explore those traditions and create our own fusions,
+              while keeping the coffee itself at the centre of the experience.
             </p>
           </>
         }
@@ -113,44 +108,25 @@ function OurStory() {
         tone="muted"
       />
 
-      <PullQuote
-        quote="A good cup is a very specific place, arriving on time."
-        attribution="Placeholder — founder's notebook"
-        tone="ink"
-      />
-
       <SplitFeature
         eyebrow="Becoming Café Roastique"
         title="From a counter, to a practice"
         body={
           <>
             <p>
-              The first counter was small, intentional, and quiet on purpose —
-              a single espresso machine, a single grinder, a small shelf of
-              coffees from partner producers.
+              The counter became a place to explore. We built a menu around
+              coffee recipes, brewing methods and flavours that invite
+              curiosity.
             </p>
             <p>
-              Over time, the counter grew into a roastery, the roastery into a
-              way of working, and the way of working into a brand — but the
-              starting point never really moved.
+              We also wanted the people behind the counter to know the people
+              in front of it — to remember a usual order, share a
+              recommendation and make room for conversations.
             </p>
           </>
         }
         image={realCounterRoom}
         imageAlt="The Café Roastique storefront, lit up in the evening"
-      />
-
-      <EditorialStatement
-        eyebrow="Philosophy"
-        statement={<>Mountains &amp; coffee — the same conversation, at two altitudes.</>}
-        supporting={
-          <p>
-            Coffee, for us, is a way to keep a very specific place — its
-            weather, its shade, its people — inside a cup that will be drunk
-            somewhere else, calmly, without hurry. A bridge, not a commodity.
-          </p>
-        }
-        tone="muted"
       />
 
       <SplitFeature
@@ -159,20 +135,21 @@ function OurStory() {
         body={
           <>
             <p>
-              Northeast India is not new to coffee — it is new to the language
-              the world uses for coffee. Steep elevations, monsoon mist, and
-              native shade give the region a quiet, distinct character.
+              One of our introductions to coffee from Northeast India changed
+              the direction of our work. We were impressed by the character and
+              potential of these coffees, and by how little recognition they
+              received in their own country.
             </p>
             <p>
-              We chose to work almost entirely in this region, with a small
-              number of smallholder producers, and to keep returning — season
-              after season — rather than moving on.
+              We decided to make Northeast Indian coffee central to what we do
+              and to help more people discover it.
             </p>
           </>
         }
         image={projectNe}
         imageAlt="A grower's hands cupping ripe coffee cherries"
         reverse
+        tone="muted"
         ctaLabel="Explore Project NE"
         ctaTo="/project-ne"
       />
@@ -183,19 +160,15 @@ function OurStory() {
           <h2 className="mx-auto max-w-2xl text-center font-serif text-3xl leading-tight md:text-4xl">
             An editorial timeline
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">
-            Chapters, not dates. Actual years and details will replace the
-            placeholders below as they are confirmed.
-          </p>
           <ol className="relative mt-16 space-y-12">
             <div aria-hidden className="absolute top-7 bottom-7 left-7 w-px bg-border" />
             {[
-              { label: "The First Trip", text: "A first drive into the highlands of Northeast India — a slow conversation with growers, kept over several seasons before a single bean was bought.", image: heroMountains, alt: "Misty highland road" },
-              { label: "The First Roast", text: "A borrowed drum, a handful of green coffee, and a long search for the profile that would let each origin keep speaking for itself.", image: roast, alt: "Roasted beans cooling" },
-              { label: "The First Counter", text: "A single espresso machine, a single grinder, and a quiet room built around a short, deliberate list of coffees.", image: interior, alt: "Café Roastique interior" },
-              { label: "Project NE Begins", text: "A longer, formal commitment to the producers and terroir of the region — direct relationships instead of a supply chain.", image: projectNe, alt: "Grower's hands with coffee cherries" },
-              { label: "The Brew Bar", text: "A second room takes shape, built around manual brewing as a serious practice of its own — five methods, one counter.", image: pourOver, alt: "Pour-over brewing" },
-              { label: "What's Next", text: "Coffee packaged for home, and one or two more producer partnerships in Northeast India — kept at the same unhurried pace.", image: coffeeBag, alt: "Bag of Café Roastique coffee" },
+              { label: "The journeys", text: "Discovering coffee recipes and traditions across places.", image: heroMountains, alt: "Misty highland road" },
+              { label: "The mountain idea", text: "Imagining a café that feels like home.", image: terroir, alt: "Layered Himalayan ridges" },
+              { label: "The first counter", text: "Bringing global coffee inspirations together.", image: interior, alt: "Café Roastique interior" },
+              { label: "The Northeast connection", text: "Discovering the potential of Indian highland coffee.", image: projectNe, alt: "Grower's hands with coffee cherries" },
+              { label: "The community", text: "Seeing people and groups make the café their own.", image: community, alt: "Guests gathered around coffee" },
+              { label: "The wider purpose", text: "Connecting Café Roastique with the work of Project NE.", image: coffeeBag, alt: "A bag of Northeast Indian coffee" },
             ].map((m, i, arr) => (
               <li key={m.label} className="relative flex gap-6 md:gap-8">
                 <div className="ease-editorial relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-background font-serif text-lg text-accent shadow-soft">
@@ -231,19 +204,18 @@ function OurStory() {
         body={
           <>
             <p>
-              Café Roastique started as a coffee project and slowly became a
-              small hospitality practice — a way of running a room, choosing
-              music, laying a counter, and answering a question at the bar.
+              Café Roastique became a meeting point for coffee, food, community
+              and curiosity. People arrived for a cup, a gathering or a new
+              experience; many became regulars.
             </p>
             <p>
-              The work now sits across three quiet disciplines: sourcing,
-              roasting, and hospitality — held together by the same tone of
-              voice.
+              The café grew into a place where different communities could
+              share the same room without needing to share the same interests.
             </p>
           </>
         }
-        image={roast}
-        imageAlt="Roasted beans in a cooling tray"
+        image={realHalloweenCrowd}
+        imageAlt="A full room of guests at the café"
         reverse
         tone="muted"
       />
@@ -265,8 +237,7 @@ function OurStory() {
       />
 
       <PullQuote
-        quote="This is not a supply chain. It is a long conversation, kept over many seasons."
-        attribution="Placeholder — partner reflection"
+        quote="The mountains gave us the idea. The room gave it a home. The cup gives people a reason to return."
         tone="muted"
       />
 
@@ -276,14 +247,13 @@ function OurStory() {
         body={
           <>
             <p>
-              The next chapters are being written carefully — more producer
-              partnerships in Northeast India, packaged coffee for home, and a
-              small number of thoughtful café rooms that carry the same tone.
+              In a fast-moving world, we want to offer a moment of pause. Every
+              coffee has an identity, but it is difficult to notice that
+              identity when we are always rushing.
             </p>
             <p>
-              We are choosing, on purpose, not to publish specifics until they
-              are real. What we can say is that the horizon is long, and the
-              pace is intentional.
+              We have created our fusions with coffee; now it is your turn to
+              create <strong className="font-medium">#YourFusionStory</strong>.
             </p>
           </>
         }
@@ -294,7 +264,13 @@ function OurStory() {
       <CTABand
         eyebrow="Continue"
         title="Taste the story, and where it comes from."
-        image={roast}
+        body={
+          <p>
+            Explore the coffee, discover its origins and find your own way into
+            the Roastique story.
+          </p>
+        }
+        image={terroir}
         ctas={[
           { label: "Experience Our Coffees", to: "/coffee" },
           { label: "Read Project NE", to: "/project-ne" },

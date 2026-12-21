@@ -1,13 +1,19 @@
+import type { ReactNode } from "react";
 import { SITE } from "@/content/site";
-import { MapPin, Clock, MessageCircle, ArrowUpRight } from "lucide-react";
+import { MapPin, Clock, MessageCircle, ArrowUpRight, Phone } from "lucide-react";
 
 export function LocationBlock({
   eyebrow = "Visit",
   title = "Find your moment of quiet",
+  intro,
+  notes,
   tone = "default",
 }: {
   eyebrow?: string;
   title?: string;
+  intro?: ReactNode;
+  /** Extra practical lines (parking, metro, walk-ins) shown under the hours. */
+  notes?: string[];
   tone?: "default" | "muted" | "ink";
 }) {
   const toneCls =
@@ -30,6 +36,9 @@ export function LocationBlock({
             <h2 className="font-serif text-3xl leading-tight md:text-4xl lg:text-5xl">
               {title}
             </h2>
+            {intro && (
+              <div className="mt-5 max-w-xl text-base leading-relaxed opacity-80">{intro}</div>
+            )}
 
             <dl className="mt-10 space-y-8 text-sm">
               <div className="flex gap-4">
@@ -55,7 +64,26 @@ export function LocationBlock({
                   </dd>
                 </div>
               </div>
+              <div className="flex gap-4">
+                <Phone size={18} className="mt-1 shrink-0 opacity-60" />
+                <div>
+                  <dt className="eyebrow mb-1">Call or WhatsApp</dt>
+                  <dd className="opacity-90">
+                    <a href={SITE.phoneHref} className="tabular-nums transition-opacity hover:opacity-70">
+                      {SITE.phone}
+                    </a>
+                  </dd>
+                </div>
+              </div>
             </dl>
+
+            {notes && notes.length > 0 && (
+              <ul className="mt-8 space-y-2 border-t border-border/60 pt-6 text-sm leading-relaxed opacity-90">
+                {notes.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            )}
 
             <div className="mt-10 flex flex-wrap gap-3">
               <a
@@ -67,12 +95,18 @@ export function LocationBlock({
                 Get Directions <ArrowUpRight size={16} />
               </a>
               <a
-                href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}`}
+                href={SITE.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className={`ease-editorial inline-flex items-center gap-2 rounded-full border border-current px-6 py-3 text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft ${ctaHoverCls}`}
               >
                 <MessageCircle size={16} /> WhatsApp
+              </a>
+              <a
+                href={SITE.phoneHref}
+                className={`ease-editorial inline-flex items-center gap-2 rounded-full border border-current px-6 py-3 text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft ${ctaHoverCls}`}
+              >
+                <Phone size={16} /> Call
               </a>
             </div>
           </div>

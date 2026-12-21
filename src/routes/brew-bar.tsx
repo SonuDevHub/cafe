@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/site/PageHeader";
 import { EditorialStatement } from "@/components/site/EditorialStatement";
-import { HowItWorks } from "@/components/site/HowItWorks";
 import { SplitFeature } from "@/components/site/SplitFeature";
 import { PullQuote } from "@/components/site/PullQuote";
 import { MasonryGallery } from "@/components/site/MasonryGallery";
@@ -11,26 +10,62 @@ import pourOver from "@/assets/pour-over.jpg";
 import roast from "@/assets/roast.jpg";
 import interior from "@/assets/interior.jpg";
 import coffeeBag from "@/assets/coffee-bag.jpg";
+import signatureDrink from "@/assets/signature-drink.jpg";
+import heroMountains from "@/assets/hero-mountains.jpg";
 
 import realLatteHeartBookshelf from "@/assets/interior/20.jpg";
 import realLatteSmiley from "@/assets/interior/5.jpg";
 import realCoffeeAndPastry from "@/assets/interior/32.jpg";
 import realIcedCoffee from "@/assets/interior/17.jpg";
 
+// Brew Bar methods. Copy from the consolidated website copy (Dec 2026).
+// V60 is brewed with Nagaland coffee only; every cold brew variation follows
+// the same 36-hour steep.
 const METHODS = [
-  { name: "V60", body: 2, clarity: 5, brew: "3:00", ritual: "Bloom, spiral, wait.", profile: "Bright, articulate, clean.", intro: "The V60 rewards attention. A conical dripper that leans into clarity — floral, tea-like, precise." },
-  { name: "Vietnamese Phin Filter", body: 4, clarity: 3, brew: "5:00", ritual: "Drip, steady and slow.", profile: "Rich, dark, patient.", intro: "A small metal chamber that asks you to wait. The phin filter drips at its own tempo — sweet, concentrated, and unhurried." },
-  { name: "French Press", body: 5, clarity: 2, brew: "4:00", ritual: "Steep. Break. Press.", profile: "Full-bodied, textural, generous.", intro: "The oldest conversation. A press that keeps the oils, the body, and the mood of the beans." },
-  { name: "AeroPress", body: 3, clarity: 4, brew: "1:30", ritual: "Compact, precise, playful.", profile: "Concentrated, versatile.", intro: "A small workshop in a tube. The recipe changes; the discipline stays." },
+  {
+    name: "V60 Pour Over",
+    short: "V60",
+    intro: "A careful, controlled pour that highlights the clarity and character of the coffee. Our V60 uses Nagaland coffee.",
+    mood: "Clarity, aroma and a measured pour.",
+    image: pourOver,
+  },
+  {
+    name: "French Press",
+    short: "French Press",
+    intro: "An immersive brew that brings a fuller body and texture to the cup.",
+    mood: "Body, texture and a slower immersion.",
+    image: roast,
+  },
+  {
+    name: "AeroPress",
+    short: "AeroPress",
+    intro: "A versatile brewing method that allows different approaches to extraction and cup profile.",
+    mood: "Versatility and experimentation.",
+    image: signatureDrink,
+  },
+  {
+    name: "Cold Brew",
+    short: "Cold Brew",
+    intro: "Our cold brew is steeped for 36 hours. Enjoy it original or explore variations with orange juice, milk, tonic water or our distinctive spiced cold brew. Every variation follows the same 36-hour steeping process.",
+    mood: "A smooth, slow-steeped and refreshing cup.",
+    image: realIcedCoffee,
+  },
+  {
+    name: "Vietnamese Phin Filter",
+    short: "Vietnamese Phin Filter",
+    intro: "A slow, traditional-style drip method that lets coffee fall gradually into the cup.",
+    mood: "Patience and a gradual drip.",
+    image: realLatteHeartBookshelf,
+  },
 ] as const;
 
 export const Route = createFileRoute("/brew-bar")({
   head: () => ({
     meta: [
       { title: "Brew Bar — Café Roastique" },
-      { name: "description", content: "The ritual of extraction. Four manual brewing methods, served with intention." },
+      { name: "description", content: "The ritual of extraction. V60, French Press, AeroPress, 36-hour Cold Brew and Vietnamese Phin Filter, brewed in front of you." },
       { property: "og:title", content: "Brew Bar — Café Roastique" },
-      { property: "og:description", content: "V60, Vietnamese Phin Filter, French Press, and AeroPress — each a different conversation with water." },
+      { property: "og:description", content: "V60, French Press, AeroPress, Cold Brew and Vietnamese Phin Filter — each a different way of listening." },
       { property: "og:url", content: "/brew-bar" },
       { property: "og:image", content: pourOver },
     ],
@@ -45,41 +80,50 @@ function BrewBar() {
       <PageHeader
         eyebrow="Brew Bar"
         title="The Ritual of Extraction"
-        subtitle="Four conversations with water, poured slowly — one deliberate cup at a time."
+        subtitle="A cup of coffee is shaped by more than the beans. The method, the grind, the water and the time all influence what finally reaches the cup. At the Brew Bar, we make room for that process."
         image={pourOver}
         imageAlt="Pour-over stream hitting a coffee bed"
       />
 
       <EditorialStatement
         eyebrow="Philosophy"
-        statement={<>Every brewing method is a conversation between water, time, and grind.</>}
-        supporting={<p>We serve manual coffee because the process is inseparable from the cup. Slow work, done in front of you, offered without hurry.</p>}
+        statement={<>We believe brewing should be experienced, not rushed.</>}
+        supporting={
+          <p>
+            When you order a manual brew, we can prepare it in front of you so
+            you can watch the coffee bloom and follow the process from the
+            first pour to the finished cup.
+          </p>
+        }
       />
 
-      <HowItWorks
+      <SplitFeature
         eyebrow="The Ritual"
         title="A universal pour"
-        intro="A pour-over is the same, everywhere, in its essence. Four small movements. Watch them once and they belong to you."
-        steps={[
-          { title: "Bloom", description: "A first, careful pour. The coffee wakes up. Thirty seconds of quiet." },
-          { title: "Build", description: "A slow spiral. The bed rises, breathes, and asks for more." },
-          { title: "Draw", description: "The final pour, poured to a rhythm. Small, patient, unhurried." },
-          { title: "Rest", description: "A minute before the first sip. The cup finishes on its own." },
-        ]}
+        body={
+          <p>
+            Our pour-over is prepared using the V60, with coffee sourced from
+            Nagaland. The method allows us to focus on the character of the
+            coffee, one cup at a time.
+          </p>
+        }
+        image={heroMountains}
+        imageAlt="Misty highlands of Northeast India"
+        reverse
       />
 
       <section className="py-14 md:py-20 lg:py-24 bg-muted">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="eyebrow mb-4">The Methods</div>
           <h2 className="max-w-2xl font-serif text-3xl leading-tight md:text-4xl lg:text-5xl">
-            Four brewers. Four different ways of listening.
+            Five brewers. Five different ways of listening.
           </h2>
           <div className="mt-16 space-y-16">
             {METHODS.map((m, i) => (
               <article key={m.name} className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-20 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
                 <div className="aspect-[4/5] overflow-hidden rounded-lg bg-background shadow-soft lg:rounded-xl">
                   <img
-                    src={i % 2 ? roast : pourOver}
+                    src={m.image}
                     alt={`${m.name} brewing method`}
                     loading="lazy"
                     className="h-full w-full object-cover"
@@ -89,23 +133,9 @@ function BrewBar() {
                   <div className="eyebrow mb-3">Method 0{i + 1}</div>
                   <h3 className="font-serif text-3xl leading-tight md:text-4xl">{m.name}</h3>
                   <p className="mt-5 text-base leading-relaxed text-muted-foreground">{m.intro}</p>
-                  <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-border pt-6 text-sm">
-                    <div>
-                      <dt className="eyebrow mb-1">Ritual</dt>
-                      <dd>{m.ritual}</dd>
-                    </div>
-                    <div>
-                      <dt className="eyebrow mb-1">Profile</dt>
-                      <dd>{m.profile}</dd>
-                    </div>
-                    <div>
-                      <dt className="eyebrow mb-1">Brew Time</dt>
-                      <dd className="tabular-nums">{m.brew}</dd>
-                    </div>
-                    <div>
-                      <dt className="eyebrow mb-1">Suggested Pairing</dt>
-                      <dd>House Highland Single Origin</dd>
-                    </div>
+                  <dl className="mt-8 border-t border-border pt-6 text-sm">
+                    <dt className="eyebrow mb-1">Choose it for</dt>
+                    <dd>{m.mood}</dd>
                   </dl>
                 </div>
               </article>
@@ -120,47 +150,19 @@ function BrewBar() {
             <div className="eyebrow mb-4 text-background/60">A Comparison</div>
             <h2 className="font-serif text-3xl leading-tight md:text-4xl">Choose the cup you're in the mood for.</h2>
           </div>
-          <div className="grid gap-px overflow-hidden rounded-lg bg-background/15 sm:grid-cols-2 lg:grid-cols-4 lg:rounded-xl">
+          <div className="grid gap-px overflow-hidden rounded-lg bg-background/15 sm:grid-cols-2 lg:grid-cols-5 lg:rounded-xl sm:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
             {METHODS.map((m, i) => (
               <article key={m.name} className="ease-editorial flex flex-col bg-foreground p-7 transition-colors duration-300 hover:bg-background/[0.06]">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="eyebrow text-background/60">0{i + 1}</div>
-                  <div className="font-serif text-2xl tabular-nums text-background/60">{m.brew}</div>
-                </div>
-                <h3 className="mt-3 font-serif text-2xl leading-tight">{m.name}</h3>
-                <div className="mt-7 space-y-5">
-                  <Meter label="Body" value={m.body} />
-                  <Meter label="Clarity" value={m.clarity} />
-                </div>
-                <p className="mt-7 border-t border-background/15 pt-5 text-sm text-background/70">
-                  {m.ritual}
+                <div className="eyebrow text-background/60">0{i + 1}</div>
+                <h3 className="mt-3 font-serif text-2xl leading-tight lg:min-h-[2.5em]">{m.short}</h3>
+                <p className="mt-6 border-t border-background/15 pt-5 text-sm leading-relaxed text-background/70">
+                  {m.mood}
                 </p>
               </article>
             ))}
           </div>
         </div>
       </section>
-
-      <SplitFeature
-        eyebrow="Water"
-        title="The ingredient we think about the most"
-        body={
-          <>
-            <p>
-              Ninety-eight percent of a cup of coffee is water. Everything else
-              is negotiation.
-            </p>
-            <p>
-              We filter, mineralise, and hold the water at a stable temperature.
-              A quiet, technical detail — and one of the most important
-              decisions on the counter.
-            </p>
-          </>
-        }
-        image={pourOver}
-        imageAlt="Water droplet, macro"
-        tone="muted"
-      />
 
       <section className="py-16 md:py-20 lg:py-24">
         <div className="mx-auto max-w-3xl px-6 lg:px-10">
@@ -170,9 +172,10 @@ function BrewBar() {
               A rotating exploration of a single method.
             </h2>
             <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-              A small, curious group meets once a month at the counter to work
-              through one brewer in detail. Cuppings, comparisons, and unhurried
-              conversation.
+              Our Brew Method of the Month brings a little more attention to one
+              brewing approach through monthly workshops and tasting sessions
+              with Mushin Coffee House. It is an opportunity to learn, compare
+              and experience coffee together.
             </p>
             <a
               href="/contact"
@@ -185,17 +188,24 @@ function BrewBar() {
       </section>
 
       <PullQuote
-        quote="A pour-over is a small, exact patience — the kind that rewards you for staying to watch it finish."
-        attribution="Placeholder — Brew Bar notes"
+        quote="The best part of a brew is sometimes the time spent watching it come together."
+        context="Brew Bar notes"
         tone="ink"
       />
 
       <MasonryGallery
         eyebrow="At the Counter"
         title="Grind, bloom, pour, rest."
+        intro={
+          <p>
+            At the counter, the process is part of the experience. Watch the
+            coffee bloom, follow the pour and take a moment before the first
+            sip.
+          </p>
+        }
         images={[
           { src: realIcedCoffee, alt: "Iced coffee", span: "wide" },
-          { src: roast, alt: "Roasted beans" },
+          { src: roast, alt: "Coffee beans" },
           { src: realLatteHeartBookshelf, alt: "Latte with heart art" },
           { src: realLatteSmiley, alt: "Latte art with a smiley face" },
           { src: realCoffeeAndPastry, alt: "Coffee and a pastry" },
@@ -206,31 +216,18 @@ function BrewBar() {
       <CTABand
         eyebrow="Ready to Pour"
         title="Pull up a stool at the counter."
+        body={
+          <p>
+            Join us at the Brew Bar and discover how a different method can
+            change the way you experience coffee.
+          </p>
+        }
         image={interior}
         ctas={[
-          { label: "Visit the Brew Bar", to: "/visit" },
+          { label: "Plan Your Visit", to: "/visit" },
           { label: "Explore Our Coffees", to: "/coffee" },
         ]}
       />
     </>
-  );
-}
-
-function Meter({ label, value, max = 5 }: { label: string; value: number; max?: number }) {
-  return (
-    <div>
-      <div className="mb-2 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-background/60">
-        <span>{label}</span>
-        <span className="tabular-nums text-background/80">
-          {value}/{max}
-        </span>
-      </div>
-      <div className="h-1 w-full overflow-hidden rounded-full bg-background/15">
-        <div
-          className="ease-editorial h-full rounded-full bg-primary transition-[width] duration-700"
-          style={{ width: `${(value / max) * 100}%` }}
-        />
-      </div>
-    </div>
   );
 }

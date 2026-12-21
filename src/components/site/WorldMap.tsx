@@ -20,7 +20,7 @@ const PLACES: Place[] = [
     label: "top",
     nudgeX: -20,
     story:
-      "Home. Northeast India's misty highlands are the origin of our house blends and the seed of Project NE.",
+      "Home. The highlands of Nagaland, Meghalaya and Arunachal Pradesh are where our coffee comes from, and where Project NE began. Closer to the counter, Kashmiri Kahwa inspires our Kahwa Coffee.",
   },
   {
     code: "VN",
@@ -29,17 +29,16 @@ const PLACES: Place[] = [
     y: 368,
     label: "bottom",
     story:
-      "A place we return to often — for its calm cafés, quiet mornings, and a coffee culture that rewards attention.",
+      "The Vietnamese tradition of pairing coffee with a rich, creamy egg preparation inspires our Vietnamese Egg Latte, and the phin filter brings its slow drip to our Brew Bar.",
   },
   {
-    code: "HK",
-    name: "Hong Kong",
-    x: 1608,
-    y: 385,
-    label: "top",
-    nudgeX: 24,
+    code: "SN",
+    name: "Senegal",
+    x: 897,
+    y: 375,
+    label: "bottom",
     story:
-      "A city where a small ceramic cup can hold a very large conversation. A reference point for our brew bar.",
+      "Senegalese spiced coffee is the inspiration behind our Café Touba, a coffee interpretation built around warmth and spice.",
   },
   {
     code: "MX",
@@ -48,7 +47,7 @@ const PLACES: Place[] = [
     y: 365,
     label: "top",
     story:
-      "Producer partnerships in the highlands of Chiapas and Oaxaca — a shared language of altitude and mist.",
+      "Café de olla, coffee brewed with cinnamon, is a reminder that coffee and spice have long travelled together across cultures.",
   },
   {
     code: "ES",
@@ -56,7 +55,7 @@ const PLACES: Place[] = [
     x: 968,
     y: 245,
     label: "top",
-    story: "The unhurried pace of a Spanish morning — a philosophy we bring back to our counter.",
+    story: "The Spanish Bombón, a rich meeting of espresso and condensed milk, brings its balance of intensity and sweetness to our menu.",
   },
 ];
 
@@ -72,7 +71,7 @@ export function WorldMap() {
             Coffee Around the World
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            The places that shape how we source, brew, and serve. Select a marker to read the story.
+            Coffee has travelled through cultures and across borders, taking on different identities along the way. Explore the places and traditions that inspire the recipes we bring to our counter.
           </p>
         </div>
         <div className="grid gap-10 lg:grid-cols-5 lg:items-center">

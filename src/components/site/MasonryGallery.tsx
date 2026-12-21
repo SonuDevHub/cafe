@@ -1,24 +1,33 @@
+import type { ReactNode } from "react";
+
 type Image = { src: string; alt: string; span?: "tall" | "wide" | "square" };
 
 export function MasonryGallery({
   eyebrow,
   title,
+  intro,
   images,
 }: {
   eyebrow?: string;
   title?: string;
+  intro?: ReactNode;
   images: Image[];
 }) {
   return (
     <section className="py-14 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {(eyebrow || title) && (
+        {(eyebrow || title || intro) && (
           <div className="mb-10 max-w-3xl">
             {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
             {title && (
               <h2 className="font-serif text-3xl leading-tight md:text-4xl lg:text-5xl">
                 {title}
               </h2>
+            )}
+            {intro && (
+              <div className="mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-muted-foreground">
+                {intro}
+              </div>
             )}
           </div>
         )}

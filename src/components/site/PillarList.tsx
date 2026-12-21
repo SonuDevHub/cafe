@@ -15,6 +15,7 @@ export function PillarList({
   pillars,
   columns = 3,
   flow = false,
+  outro,
 }: {
   eyebrow?: string;
   title?: string;
@@ -23,6 +24,8 @@ export function PillarList({
   columns?: 2 | 3 | 4 | 5;
   /** Renders labels as a connected, numbered timeline instead of plain eyebrow text — for sequential/step-like pillars. */
   flow?: boolean;
+  /** Optional closing line rendered under the grid. */
+  outro?: string;
 }) {
   const grid =
     columns === 5
@@ -95,6 +98,11 @@ export function PillarList({
             ))}
           </div>
         </div>
+        {outro && (
+          <p className="mx-auto mt-14 max-w-2xl text-center font-serif text-lg italic leading-relaxed text-muted-foreground md:text-xl">
+            {outro}
+          </p>
+        )}
       </div>
     </section>
   );

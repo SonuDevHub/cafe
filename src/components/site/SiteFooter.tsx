@@ -11,9 +11,11 @@ export function SiteFooter() {
             <div className="font-serif text-3xl leading-tight text-foreground">
               Café Roastique
             </div>
+            <div className="eyebrow mt-2">{SITE.brandLine}</div>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
               The Perfect Fusion of Mountains &amp; Coffee. A quiet retreat for
-              specialty coffee, sensory craft, and stories from Northeast India.
+              specialty coffee, sensory craft, and stories from the highlands of
+              Northeast India.
             </p>
             <form
               className="mt-8 flex max-w-sm gap-2"
@@ -68,9 +70,16 @@ export function SiteFooter() {
             <div className="mt-4 text-sm text-foreground/80">
               {SITE.hoursShort}
             </div>
+            <div className="mt-1 text-sm text-foreground/80">{SITE.parking}</div>
+            <a
+              href={SITE.phoneHref}
+              className="mt-4 inline-block text-sm tabular-nums text-foreground/80 transition-colors hover:text-primary"
+            >
+              {SITE.phone}
+            </a>
             <div className="mt-6 flex items-center gap-4 text-sm">
               <a
-                href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}`}
+                href={SITE.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-primary transition-colors"
@@ -81,17 +90,19 @@ export function SiteFooter() {
                 href={SITE.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram"
-                className="hover:text-primary transition-colors"
+                aria-label={`Instagram ${SITE.instagramHandle}`}
+                className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
               >
-                <Instagram size={16} />
+                <Instagram size={16} /> {SITE.instagramHandle}
               </a>
             </div>
           </div>
         </div>
 
         <div className="mt-16 flex flex-col justify-between gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground md:flex-row">
-          <div>© {new Date().getFullYear()} Café Roastique. All rights reserved.</div>
+          <div>
+            © {new Date().getFullYear()} Café Roastique · {SITE.brandLine} · Sector 104, Noida. All rights reserved.
+          </div>
           <div className="flex gap-6">
             <Link to="/contact" className="hover:text-primary transition-colors">
               Partnerships

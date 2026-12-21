@@ -8,6 +8,10 @@ import { WorldMap } from "@/components/site/WorldMap";
 import { PillarList } from "@/components/site/PillarList";
 import { MasonryGallery } from "@/components/site/MasonryGallery";
 import { PullQuote } from "@/components/site/PullQuote";
+import { LocationBlock } from "@/components/site/LocationBlock";
+import { JournalCard } from "@/components/site/JournalCard";
+import { JOURNAL_POSTS } from "@/content/journal";
+import { SITE } from "@/content/site";
 
 import heroMountains from "@/assets/hero-mountains.jpg";
 import founder from "@/assets/founder.jpg";
@@ -15,7 +19,9 @@ import terroir from "@/assets/terroir.jpg";
 import signatureDrink from "@/assets/signature-drink.jpg";
 import pourOver from "@/assets/pour-over.jpg";
 import food from "@/assets/food.jpg";
-import roast from "@/assets/roast.jpg";
+import realLatteSmiley from "@/assets/interior/5.jpg";
+import realBikerMeetup from "@/assets/interior/10.jpg";
+import realGameNight from "@/assets/interior/16.jpg";
 
 import realInterior from "@/assets/interior/3.jpg";
 import realGuestsAtTable from "@/assets/interior/4.jpg";
@@ -23,7 +29,6 @@ import realLatteHeart from "@/assets/interior/18.jpg";
 import realIcedCoffee from "@/assets/interior/17.jpg";
 import realMomos from "@/assets/interior/19.jpg";
 import realCoffeeAndPastry from "@/assets/interior/31.jpg";
-import realDiwali from "@/assets/interior/2.jpg";
 import realWinterGuest from "@/assets/interior/22.jpg";
 
 export const Route = createFileRoute("/")({
@@ -67,10 +72,12 @@ function Home() {
         statement={<>Coffee is not just a drink. It is a journey from the mountain mist to your cup.</>}
         supporting={
           <p>
-            Every morning begins the same way: a slow pour, a careful pause, a
-            room that smells faintly of the highlands. We built Café Roastique
-            to move at the pace of that ritual — and to invite you to move with
-            us.
+            Coffee carries the character of the place it comes from, the
+            traditions that shape it and the people who bring it to life. At
+            Café Roastique, we explore that journey through carefully selected
+            coffee from Northeast India, recipes inspired by coffee cultures
+            around the world and a space built for people to slow down and
+            connect.
           </p>
         }
       />
@@ -81,15 +88,18 @@ function Home() {
         body={
           <>
             <p>
-              Café Roastique was born from a single, quiet conviction: that the
-              coffee grown in the mountains of Northeast India deserved to be
-              met with the same reverence given to the great origins of the
-              world.
+              Café Roastique began with a simple thought: coffee could be more
+              than a familiar menu of espresso drinks. Every place has its own
+              coffee traditions, recipes and rituals, yet conversations about
+              coffee often begin and end with the beans. We wanted to bring
+              those stories together in one place.
             </p>
             <p>
-              What began as a series of trips into the highlands has become a
-              brand shaped by the land, the growers, and the long, unhurried
-              conversations in between.
+              The idea took shape in the Himalayas. We imagined a comfortable
+              space that felt like home rather than another café built only
+              around appearances — a place where people could meet, return,
+              recognise familiar faces and eventually have their usual order
+              remembered.
             </p>
           </>
         }
@@ -105,14 +115,10 @@ function Home() {
         body={
           <>
             <p>
-              Northeast India is one of the most quietly extraordinary coffee
-              terroirs in the world. High altitudes, native shade trees, and a
-              monsoon that arrives on its own schedule.
-            </p>
-            <p>
-              Project NE is our long-form commitment to the region — a working
-              practice built around direct relationships, cultural respect, and
-              coffees that carry the character of their origin without apology.
+              Project NE is our effort to bring greater recognition and market
+              access to coffee from Northeast India. We work with estates and
+              growers, sourcing coffee from the region and connecting it with
+              cafés, roasters and buyers in India and beyond.
             </p>
           </>
         }
@@ -127,11 +133,10 @@ function Home() {
       <EditorialProductRow
         eyebrow="Signature Beverages"
         title="Small cups. Long conversations."
-        intro="A short menu of house drinks, built around clarity, texture, and the character of the season's coffee."
         items={[
-          { name: "Highland Latte", note: "Warm milk, native shade, a finish of dark chocolate.", image: signatureDrink, meta: "House Signature", linkTo: "/food", linkLabel: "Explore the Menu" },
-          { name: "Monsoon Pour", note: "A clean, floral pour-over from a small Northeast microlot.", image: pourOver, meta: "Pour-Over", linkTo: "/coffee", linkLabel: "Explore the Menu" },
-          { name: "Ember Espresso", note: "A restrained double shot — stone fruit, cocoa, quiet finish.", image: roast, meta: "Espresso", linkTo: "/coffee", linkLabel: "Explore the Menu" },
+          { name: "Highland Latte", note: "A comforting coffee for a slower moment, bringing together espresso and smooth milk.", image: signatureDrink, meta: "House Signature", linkTo: "/coffee", linkLabel: "Explore the Menu" },
+          { name: "Bold Brew", note: "Slow-steeped for 36 hours, our cold brew is smooth, bold and deeply satisfying — appreciated by coffee connoisseurs, enthusiasts, professionals and visiting delegates.", image: pourOver, meta: "Cold Brew · 36 Hours", linkTo: "/brew-bar", linkLabel: "Explore the Brew Bar" },
+          { name: "Sienna Cappuccino", note: "A comforting cappuccino with a beautiful balance of rich espresso and velvety milk. Familiar, soulful and made for moments worth slowing down.", image: realLatteSmiley, meta: "Cappuccino", linkTo: "/coffee", linkLabel: "Explore the Menu" },
         ]}
       />
 
@@ -144,11 +149,11 @@ function Home() {
         columns={5}
         flow
         pillars={[
-          { label: "01", title: "V60", description: "Clarity and lift. The pour-over that rewards attention." },
-          { label: "02", title: "Chemex", description: "A cleaner cup — long, quiet, and unhurried." },
-          { label: "03", title: "French Press", description: "Full-bodied and honest. A cup that stays." },
-          { label: "04", title: "AeroPress", description: "Precise, portable, playful. Small ritual, big range." },
-          { label: "05", title: "Siphon", description: "Theatre in glass. A slow, elegant extraction." },
+          { label: "01", title: "V60", description: "A measured, attentive pour-over." },
+          { label: "02", title: "French Press", description: "A fuller-bodied, immersive brew." },
+          { label: "03", title: "AeroPress", description: "Versatile, expressive and adaptable." },
+          { label: "04", title: "Cold Brew", description: "Steeped slowly for 36 hours." },
+          { label: "05", title: "Vietnamese Phin Filter", description: "An unhurried brew inspired by Vietnamese coffee tradition." },
         ]}
       />
 
@@ -158,11 +163,13 @@ function Home() {
         body={
           <>
             <p>
-              A quiet menu of pastries and small plates, built around seasonal
-              ingredients and the flavour of the coffee served alongside them.
+              Our food menu travels across regions and traditions, from
+              Mediterranean toasts and Russian blini to Bhutanese Ema Datshi,
+              Himachali Siddu, Shakshuka and comforting pasta.
             </p>
             <p>
-              Nothing here shouts. Everything here listens.
+              Thoughtfully paired with coffee, but just as enjoyable on their
+              own.
             </p>
           </>
         }
@@ -175,11 +182,11 @@ function Home() {
       <PillarList
         eyebrow="Community & Workshops"
         title="A living room for the curious"
-        intro="A space to learn, to listen, and to spend a slow afternoon in good company."
+        intro="A space for coffee workshops, book clubs, board games, music, poetry, meetups and conversations. People arrive for coffee or an event and often find a community they return to."
         pillars={[
-          { label: "Workshops", title: "Learn at the counter", description: "Cuppings, brew classes, and origin sessions for the curious palate.", image: realGuestsAtTable },
-          { label: "Open Mic", title: "A stage for the quiet ones", description: "Acoustic sets, poetry, and unrushed evenings in warm light.", image: realWinterGuest },
-          { label: "Events", title: "Seasonal gatherings", description: "Harvest suppers, producer meet-and-greets, and small cultural evenings.", image: realDiwali },
+          { label: "Meet & Connect", title: "Meetups and conversations", description: "Biker meetups, running clubs, business networking, mental health clubs and discussion groups.", image: realBikerMeetup },
+          { label: "Play & Participate", title: "Games around the table", description: "Board games, chess, gaming events and Deductions Club gatherings.", image: realGameNight },
+          { label: "Create & Express", title: "Words, music and craft", description: "Book clubs, writing circles, poetry, open mics, acoustic sessions, clay and art workshops.", image: realWinterGuest },
         ]}
       />
 
@@ -198,7 +205,6 @@ function Home() {
 
       <PullQuote
         quote="A room built at the pace of a pour. A menu that begins in the mountains and remembers where it started."
-        attribution="Placeholder — editorial pull quote"
       />
 
       <section className="py-20 md:py-24 lg:py-28">
@@ -209,10 +215,10 @@ function Home() {
           </h2>
           <ul className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
-              { label: "Beans", text: "Small-batch, precision-roasted, honest to origin.", icon: Coffee },
-              { label: "Education", text: "Cuppings, classes, and the long conversation of learning to taste.", icon: GraduationCap },
-              { label: "Project NE", text: "A long commitment to the coffee terrains of Northeast India.", icon: Mountain },
-              { label: "B2B", text: "Wholesale coffee for cafés and hotels that value clarity.", icon: Building2 },
+              { label: "Beans", text: "Carefully selected coffee from Northeast India, chosen for origin, lot and cup character.", icon: Coffee },
+              { label: "Education", text: "Coffee workshops and Brew Method of the Month tasting sessions.", icon: GraduationCap },
+              { label: "Project NE", text: "Bringing recognition and market access to coffee from Northeast India.", icon: Mountain },
+              { label: "B2B", text: "Northeast Indian coffee for cafés, roasters, hotels and hospitality businesses.", icon: Building2 },
               { label: "Consultancy", text: "Menu, brew bar, and training for hospitality teams.", icon: Users },
               { label: "Merchandise", text: "Quiet objects for a coffee life at home.", icon: ShoppingBag },
             ].map(({ label, text, icon: Icon }) => (
@@ -231,6 +237,34 @@ function Home() {
         </div>
       </section>
 
+      <LocationBlock
+        eyebrow="Location"
+        title="Find your moment of quiet"
+        intro={
+          <p>
+            Come for a coffee, discover a new recipe, meet your people or simply
+            spend some time somewhere comfortable.
+          </p>
+        }
+        notes={[SITE.parking, SITE.metro]}
+        tone="muted"
+      />
+
+      <section className="py-14 md:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="mb-12 max-w-2xl">
+            <div className="eyebrow mb-3">From the Journal</div>
+            <h2 className="font-serif text-3xl leading-tight md:text-4xl lg:text-5xl">
+              Stories from the mountains and the cup.
+            </h2>
+          </div>
+          <div className="grid items-start gap-x-8 gap-y-12 md:grid-cols-3">
+            {JOURNAL_POSTS.slice(0, 3).map((p) => (
+              <JournalCard key={p.slug} post={p} />
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

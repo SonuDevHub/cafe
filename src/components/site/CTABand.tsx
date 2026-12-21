@@ -1,15 +1,19 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 
 export function CTABand({
   eyebrow,
   title,
+  body,
   ctas,
   image,
   tone = "muted",
 }: {
   eyebrow?: string;
   title: string;
-  ctas: { label: string; to: string }[];
+  body?: ReactNode;
+  /** Internal links use `to`; external links (WhatsApp, maps) use `href`. */
+  ctas: { label: string; to?: string; href?: string }[];
   image?: string;
   tone?: "muted" | "default" | "ink";
 }) {
@@ -50,18 +54,35 @@ export function CTABand({
         <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight md:text-4xl lg:text-5xl">
           {title}
         </h2>
+        {body && (
+          <div
+            className={`mx-auto mt-6 max-w-2xl space-y-3 text-base leading-relaxed ${
+              image ? "text-white/85" : "opacity-80"
+            }`}
+          >
+            {body}
+          </div>
+        )}
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          {ctas.map((c) => (
-            <Link
-              key={c.to}
-              to={c.to}
-              className={`ease-editorial group inline-flex items-center gap-2 rounded-full border border-current px-7 py-3 text-sm font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft ${
-                image ? imageCtaHoverCls : ctaHoverCls
-              }`}
-            >
-              {c.label} <span aria-hidden className="ease-editorial transition-transform duration-300 group-hover:translate-x-0.5">→</span>
-            </Link>
-          ))}
+          {ctas.map((c) => {
+            const cls = `ease-editorial group inline-flex items-center gap-2 rounded-full border border-current px-7 py-3 text-sm font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft ${
+              image ? imageCtaHoverCls : ctaHoverCls
+            }`;
+            const inner = (
+              <>
+                {c.label} <span aria-hidden className="ease-editorial transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+              </>
+            );
+            return c.href ? (
+              <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className={cls}>
+                {inner}
+              </a>
+            ) : (
+              <Link key={c.label} to={c.to ?? "/"} className={cls}>
+                {inner}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

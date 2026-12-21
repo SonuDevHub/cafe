@@ -120,6 +120,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           slogan: "The Perfect Fusion of Mountains & Coffee",
           description:
             "Premium specialty coffee and lifestyle brand rooted in Northeast India.",
+          telephone: "+919220511996",
+          sameAs: ["https://www.instagram.com/caferoastique"],
         }),
       },
     ],

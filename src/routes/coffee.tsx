@@ -4,6 +4,7 @@ import { SplitFeature } from "@/components/site/SplitFeature";
 import { EditorialProductRow } from "@/components/site/EditorialProductRow";
 import { EditorialStatement } from "@/components/site/EditorialStatement";
 import { PullQuote } from "@/components/site/PullQuote";
+import { PillarList } from "@/components/site/PillarList";
 import { CTABand } from "@/components/site/CTABand";
 
 import terroir from "@/assets/terroir.jpg";
@@ -12,6 +13,8 @@ import roast from "@/assets/roast.jpg";
 import coffeeBag from "@/assets/coffee-bag.jpg";
 import pourOver from "@/assets/pour-over.jpg";
 import heroMountains from "@/assets/hero-mountains.jpg";
+import realLatteHeart from "@/assets/interior/18.jpg";
+import realIcedCoffee from "@/assets/interior/17.jpg";
 import signatureDrink from "@/assets/signature-drink.jpg";
 import interior from "@/assets/interior.jpg";
 
@@ -19,9 +22,9 @@ export const Route = createFileRoute("/coffee")({
   head: () => ({
     meta: [
       { title: "Our Coffee — Café Roastique" },
-      { name: "description", content: "Single-origin coffees and signature blends from Northeast India and beyond, presented as editorial features." },
+      { name: "description", content: "Coffee recipes inspired by different parts of the world and carefully selected beans from Northeast India." },
       { property: "og:title", content: "Our Coffee — Café Roastique" },
-      { property: "og:description", content: "Single origins, seasonal microlots, and the terroir behind them." },
+      { property: "og:description", content: "Signature drinks, espresso, manual brews and Northeast Indian origins at Café Roastique." },
       { property: "og:url", content: "/coffee" },
       { property: "og:image", content: terroir },
     ],
@@ -36,19 +39,18 @@ function Coffee() {
       <PageHeader
         eyebrow="Our Coffee"
         title="From Mountain to Cup"
-        subtitle="A short, considered list of signature drinks, espresso, and seasonal Northeast microlots."
+        subtitle="Coffee travels through places, cultures and traditions before it reaches a cup. At Café Roastique, we bring together coffee recipes inspired by different parts of the world and carefully selected beans from Northeast India."
         image={terroir}
         imageAlt="Highland coffee terroir emerging from mist"
       />
 
       <EditorialStatement
         eyebrow="An honest list"
-        statement={<>Fewer coffees, chosen carefully, and served the way they were grown.</>}
+        statement={<>A coffee menu should invite discovery without making the coffee complicated.</>}
         supporting={
           <p>
-            Every coffee on this page is a placeholder for the current lot. Real
-            bean names, elevations, and processing details will replace this
-            copy as each harvest arrives at the counter.
+            From familiar espresso drinks to recipes with a story behind them,
+            every cup has a reason to be here.
           </p>
         }
       />
@@ -57,11 +59,10 @@ function Coffee() {
       <EditorialProductRow
         eyebrow="Signature Beverages"
         title="Drinks that only exist here."
-        intro="A small set of house drinks built around origin flavour — never syrups pretending to be flavour."
         items={[
-          { name: "The Mountain Cortado", note: "A short milk drink built on our House Blend — cocoa, hazelnut, orange peel.", image: signatureDrink, meta: "Signature · 90 ml", linkTo: "/brew-bar", linkLabel: "See at the Brew Bar" },
-          { name: "Highland Cold Extract", note: "Slow-drawn cold coffee, unsweetened — dark chocolate, dried fig, quiet finish.", image: pourOver, meta: "Signature · Cold", linkTo: "/brew-bar", linkLabel: "See at the Brew Bar" },
-          { name: "Monsoon Iced Filter", note: "Manual brew, poured over ice — cherry, cocoa, molasses.", image: coffeeBag, meta: "Signature · Seasonal", linkTo: "/brew-bar", linkLabel: "See at the Brew Bar" },
+          { name: "Vietnamese Egg Latte", note: "A distinctive coffee inspired by the Vietnamese tradition of pairing coffee with a rich, creamy egg preparation.", image: signatureDrink, meta: "Signature · Vietnam-inspired", linkTo: "/brew-bar", linkLabel: "See at the Brew Bar" },
+          { name: "Meghalaya in a Cup", note: "A signature creation inspired by the character and spirit of Northeast India.", image: realLatteHeart, meta: "Signature · Northeast India", linkTo: "/project-ne", linkLabel: "Read the Origin Story" },
+          { name: "Spanish Bombón", note: "A rich meeting of espresso and condensed milk, balancing coffee intensity with sweetness.", image: roast, meta: "Signature · Spain-inspired", linkTo: "/brew-bar", linkLabel: "See at the Brew Bar" },
         ]}
       />
 
@@ -70,32 +71,26 @@ function Coffee() {
         eyebrow="Espresso"
         title="A quiet, honest espresso."
         body={
-          <>
-            <p>
-              We pull on a single blend, dialled daily for balance rather than
-              intensity — a shot that reads as milk chocolate, hazelnut, and a
-              hint of orange peel.
-            </p>
-            <p>
-              Milk drinks are built on the same shot, without added sugar in
-              the recipe. The bar list is intentionally short.
-            </p>
-          </>
+          <p>
+            Espresso is the foundation of many coffee traditions. We keep it
+            simple and let the character of the coffee speak.
+          </p>
         }
         image={roast}
-        imageAlt="An espresso pulled at the bar"
+        imageAlt="Coffee beans at the espresso bar"
       />
 
-      <EditorialProductRow
+      <PillarList
         eyebrow="Espresso Bar"
         title="A short bar list."
-        items={[
-          { name: "Espresso", note: "A double shot of the House Blend, served short.", image: roast, meta: "Espresso · 30 ml" },
-          { name: "Cortado", note: "Espresso, cut with a little steamed milk.", image: signatureDrink, meta: "Milk · 90 ml" },
-          { name: "Flat White", note: "Espresso with a thin, silken layer of milk.", image: interior, meta: "Milk · 150 ml" },
-          { name: "Long Black", note: "A double espresso poured over hot water.", image: coffeeBag, meta: "Black · 180 ml" },
+        columns={5}
+        pillars={[
+          { label: "01", title: "Espresso", description: "A concentrated expression of coffee." },
+          { label: "02", title: "Kahwa Coffee", description: "Our coffee interpretation inspired by the warmth and spice of Kashmiri Kahwa." },
+          { label: "03", title: "Café Touba", description: "A coffee interpretation inspired by Senegalese spiced coffee." },
+          { label: "04", title: "Flat White", description: "Espresso balanced with smooth steamed milk." },
+          { label: "05", title: "Cortado", description: "Espresso softened with a measured amount of milk." },
         ]}
-        columns={4}
       />
 
       {/* MANUAL BREWS */}
@@ -103,17 +98,10 @@ function Coffee() {
         eyebrow="Manual Brews"
         title="A room for the pour-over."
         body={
-          <>
-            <p>
-              At the Brew Bar, we serve manual brews as their own small
-              discipline — one coffee, one method, one careful pour, brewed in
-              front of you.
-            </p>
-            <p>
-              V60, Chemex, AeroPress, and syphon are all on the counter. The
-              method is chosen for the coffee, not the other way around.
-            </p>
-          </>
+          <p>
+            Manual brewing gives each coffee room to express itself. It invites
+            attention to grind, water, ratio and time.
+          </p>
         }
         image={pourOver}
         imageAlt="Water poured slowly through a paper filter"
@@ -127,17 +115,17 @@ function Coffee() {
         eyebrow="On the Brew Bar"
         title="Methods, served single-cup."
         items={[
-          { name: "V60", note: "Clean, articulated, and bright — best for washed lots.", image: pourOver, meta: "Filter · 250 ml" },
-          { name: "Chemex", note: "Long, unhurried body — glass, thick paper, a quiet pour.", image: interior, meta: "Filter · 400 ml" },
-          { name: "AeroPress", note: "Concentrated, chocolate-forward, and warm.", image: roast, meta: "Immersion · 200 ml" },
-          { name: "Syphon", note: "A theatrical extraction — tea-like, aromatic, precise.", image: signatureDrink, meta: "Vacuum · 300 ml" },
+          { name: "Pour Over", note: "Prepared using the V60 and Northeast Indian coffee.", image: pourOver, meta: "V60 · Nagaland" },
+          { name: "French Press", note: "A fuller and more textured cup.", image: interior, meta: "Immersion" },
+          { name: "AeroPress", note: "Adaptable brewing with a clean, expressive result.", image: signatureDrink, meta: "Pressure" },
+          { name: "Cold Brew", note: "Slowly steeped for 36 hours.", image: realIcedCoffee, meta: "36-Hour Steep" },
         ]}
         columns={4}
       />
 
       <PullQuote
-        quote="Brew for the coffee in front of you — not the coffee you wish it was."
-        attribution="Placeholder — Brew Bar notes"
+        quote="A slower brew gives you time to notice what is already there."
+        context="Brew Bar"
         tone="muted"
       />
 
@@ -146,17 +134,11 @@ function Coffee() {
         eyebrow="Northeast Indian Origins"
         title="The mineral character of a region."
         body={
-          <>
-            <p>
-              Steep elevations, monsoon mist, and native shade give the coffees
-              of Northeast India a quiet, unforced complexity — notes of dark
-              chocolate, spice, and stone fruit that arrive without insistence.
-            </p>
-            <p>
-              We source almost entirely from this region, through Project NE —
-              a long-form commitment to a small number of producers.
-            </p>
-          </>
+          <p>
+            Our current sourcing includes coffee from Nagaland, Northeast India.
+            Its growing environment and lot characteristics contribute to a
+            distinctive cup.
+          </p>
         }
         image={heroMountains}
         imageAlt="Misty highlands emerging from fog"
@@ -164,48 +146,69 @@ function Coffee() {
         ctaTo="/project-ne"
       />
 
-      <EditorialProductRow
-        eyebrow="Single Origins"
+      <SplitFeature
+        eyebrow="Single Origin"
         title="From Northeast India, this season."
-        intro="Placeholders for the current single-origin lots on the shelf. Real names, farms and elevations replace this copy as each harvest arrives."
-        items={[
-          { name: "Nagaland Highland — Washed", note: "Dark chocolate, cardamom, dried fig — long, quiet finish.", image: coffeeBag, meta: "Nagaland · 1,400 m · Washed", linkTo: "/project-ne", linkLabel: "Read the Origin Story" },
-          { name: "Nagaland Highland — Natural", note: "Black cherry, cocoa, molasses — round, fruit-forward body.", image: projectNe, meta: "Nagaland · 1,450 m · Natural", linkTo: "/project-ne", linkLabel: "Read the Origin Story" },
-          { name: "Highland Honey Microlot", note: "Wild honey, stone fruit, spice — a limited seasonal lot.", image: pourOver, meta: "Northeast India · 1,550 m · Honey", linkTo: "/project-ne", linkLabel: "Read the Origin Story" },
-        ]}
+        body={
+          <>
+            <h3 className="font-serif text-2xl leading-tight">Nagaland — 100% Arabica</h3>
+            <dl className="grid gap-x-8 gap-y-5 border-t border-border pt-6 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="eyebrow mb-1">Elevation</dt>
+                <dd>Approximately 1,400 metres above sea level</dd>
+              </div>
+              <div>
+                <dt className="eyebrow mb-1">Varietals</dt>
+                <dd>SL 9 and SL 15</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="eyebrow mb-1">In the cup</dt>
+                <dd>
+                  Juicy, floral qualities, tanginess reminiscent of tamarind and
+                  sweetness reminiscent of plum.
+                </dd>
+              </div>
+            </dl>
+            <p className="text-sm opacity-75">Specifications apply to the relevant lot.</p>
+          </>
+        }
+        image={projectNe}
+        imageAlt="Ripe coffee cherries held in a grower's hands"
+        reverse
+        tone="muted"
+        ctaLabel="Read the Origin Story"
+        ctaTo="/project-ne"
       />
 
-      {/* SEASONAL */}
+      {/* SOURCING */}
       <SplitFeature
-        eyebrow="Roasting"
+        eyebrow="Sourcing"
         title="Small batches. Honest to origin."
         body={
           <>
             <p>
-              We roast in small batches, on a profile built for the character of
-              each lot — never a single fixed curve, and never a dark roast
-              used to hide a coffee's own voice.
+              We focus on carefully selecting and sourcing coffee, paying
+              attention to origin, lot information and cup character.
             </p>
-            <p>
-              A roaster's job, we think, is to get out of the way.
-            </p>
+            <p>Café Roastique does not operate its own roastery.</p>
           </>
         }
         image={roast}
-        imageAlt="Roasted beans in a cooling tray"
-        reverse
-        tone="muted"
+        imageAlt="Carefully selected coffee beans"
       />
 
-      <EditorialProductRow
+      {/* SEASONAL */}
+      <EditorialStatement
         eyebrow="Seasonal Selections"
-        title="Here for a few weeks, then gone."
-        intro="Limited-release microlots — experimental processing, unusual varietals, or lots too small to keep on the shelf year-round."
-        items={[
-          { name: "Anaerobic Honey — Winter Release", note: "Tropical fruit, ripe pear, a long syrupy finish.", image: projectNe, meta: "Microlot · Anaerobic Honey" },
-          { name: "Extended Fermentation", note: "Berry compote, cocoa nib, wine-like acidity.", image: coffeeBag, meta: "Microlot · Extended Fermentation" },
-          { name: "Peaberry Selection", note: "Concentrated sweetness, citrus zest, clean finish.", image: pourOver, meta: "Microlot · Peaberry" },
-        ]}
+        statement={<>Here for a few weeks, then gone.</>}
+        supporting={
+          <p>
+            Coffee availability can change with harvests and lots. Seasonal
+            selections give us the opportunity to introduce different
+            expressions of Northeast Indian coffee as they become available.
+          </p>
+        }
+        tone="muted"
       />
 
       {/* FUTURE PACKAGED */}
@@ -213,17 +216,10 @@ function Coffee() {
         eyebrow="Coming Soon"
         title="Packaged coffee, for a room somewhere else."
         body={
-          <>
-            <p>
-              We are preparing a small range of packaged coffees for home —
-              whole bean, honestly labelled, with the producer, altitude, and
-              processing on the bag rather than in a paragraph elsewhere.
-            </p>
-            <p>
-              A subscription and a mail-order shelf will follow. Both will
-              launch quietly, once we can promise the coffee inside the bag.
-            </p>
-          </>
+          <p>
+            We are working towards bringing selected coffees to you in packaged
+            form. More details will follow as the offering takes shape.
+          </p>
         }
         image={coffeeBag}
         imageAlt="A kraft-paper coffee bag on a stone counter"
@@ -235,10 +231,16 @@ function Coffee() {
       <CTABand
         eyebrow="Continue"
         title="Experience these origins, brewed with intention."
+        body={
+          <p>
+            Visit Café Roastique to explore our coffee menu and discover
+            Northeast Indian origins at the counter.
+          </p>
+        }
         image={interior}
         ctas={[
+          { label: "Plan Your Visit", to: "/visit" },
           { label: "Visit the Brew Bar", to: "/brew-bar" },
-          { label: "Read Project NE", to: "/project-ne" },
         ]}
       />
     </>
